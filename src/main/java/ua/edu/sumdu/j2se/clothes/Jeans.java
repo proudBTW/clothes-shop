@@ -32,7 +32,7 @@ public class Jeans extends Pants {
     /** @param fit new fit type */
     public void setFit(Fit fit) {
         if (fit == null) {
-            throw new IllegalArgumentException("Крій не задано.");
+            throw new InvalidFieldValueException("Крій не задано.");
         }
         this.fit = fit;
     }
