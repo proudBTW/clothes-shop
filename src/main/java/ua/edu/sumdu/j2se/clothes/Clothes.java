@@ -30,6 +30,22 @@ public class Clothes {
         setColor(color);
     }
 
+    /**
+     * Copy constructor.
+     *
+     * @param other object to copy
+     * @throws IllegalArgumentException if the object is null
+     */
+    public Clothes(Clothes other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Немає об'єкта для копіювання.");
+        }
+        name = other.name;
+        size = other.size;
+        price = other.price;
+        color = other.color;
+    }
+
     /** @return name of the item */
     public String getName() {
         return name;

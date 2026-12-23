@@ -32,14 +32,18 @@ public class Main {
         while (true) {
             System.out.println("\n1. Створити новий об'єкт");
             System.out.println("2. Вивести інформацію про всі об'єкти");
+            System.out.println("3. Скопіювати об'єкт");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 2);
+            int choice = input.readInt("Ваш вибір: ", 0, 3);
             switch (choice) {
                 case 1:
                     createObject(input);
                     break;
                 case 2:
                     printAll();
+                    break;
+                case 3:
+                    copyObject(input);
                     break;
                 default:
                     System.out.println("Роботу завершено.");
@@ -64,6 +68,21 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка: " + e.getMessage());
         }
+    }
+
+    /**
+     * Adds a copy of the chosen object.
+     */
+    private static void copyObject(ConsoleInput input) {
+        if (items.length == 0) {
+            System.out.println("Список порожній.");
+            return;
+        }
+        int number = input.readInt("Номер об'єкта: ", 1, items.length);
+        Clothes copy = new Clothes(items[number - 1]);
+        items = Arrays.copyOf(items, items.length + 1);
+        items[items.length - 1] = copy;
+        System.out.println("Додано копію: " + copy);
     }
 
     /**
