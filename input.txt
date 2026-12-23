@@ -1,0 +1,5 @@
+CLOTHES;Шарф;S;200.0;синій
+PANTS;Чинос;L;900.0;сірий;100
+SHIRTS;Оксфорд;M;700.0;білий;LONG
+JEANS;Levis;M;1800.0;синій;104;SLIM
+TSHIRT;Basic;S;300.0;чорний;SHORT;true

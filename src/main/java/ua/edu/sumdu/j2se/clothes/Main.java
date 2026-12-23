@@ -1,5 +1,9 @@
 package ua.edu.sumdu.j2se.clothes;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -7,6 +11,7 @@ import java.util.Scanner;
  * Driver class with the console menu.
  */
 public class Main {
+    private static final Path FILE = Path.of("input.txt");
     private static final ArrayList<Clothes> ITEMS = new ArrayList<Clothes>();
 
     /**
@@ -19,10 +24,52 @@ public class Main {
                 System.console() == null ? "UTF-8" : System.console().charset().name());
         ConsoleInput input = new ConsoleInput(scanner);
         printHeader();
+        FileStorage storage = new FileStorage();
+        if (!loadData(storage)) {
+            return;
+        }
         try {
             runMenu(input);
         } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
+        }
+        saveData(storage);
+    }
+
+    /**
+     * Loads the file at the program start. A file with wrong lines is copied
+     * to input.txt.bak, so these lines are not lost after saving.
+     *
+     * @return false if the file exists but cannot be read
+     */
+    private static boolean loadData(FileStorage storage) {
+        if (!Files.exists(FILE)) {
+            System.out.println("Файл input.txt не знайдено, список порожній.");
+            return true;
+        }
+        try {
+            ITEMS.addAll(storage.load(FILE));
+            if (storage.getErrors() > 0) {
+                Files.copy(FILE, Path.of("input.txt.bak"), StandardCopyOption.REPLACE_EXISTING);
+                System.out.println("Копію початкового файлу збережено в input.txt.bak.");
+            }
+            System.out.println("Завантажено об'єктів: " + ITEMS.size());
+            return true;
+        } catch (IOException e) {
+            System.out.println("Не вдалося прочитати input.txt, роботу припинено: " + e);
+            return false;
+        }
+    }
+
+    /**
+     * Saves the list at the end of the program.
+     */
+    private static void saveData(FileStorage storage) {
+        try {
+            storage.save(FILE, ITEMS);
+            System.out.println("Дані збережено в input.txt.");
+        } catch (IOException e) {
+            System.out.println("Помилка запису input.txt: " + e);
         }
     }
 
@@ -30,7 +77,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №8. Варіант 1");
+        System.out.println("Практична робота №9. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
