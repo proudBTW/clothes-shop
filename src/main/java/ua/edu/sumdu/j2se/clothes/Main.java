@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Scanner;
 
 /**
@@ -78,7 +79,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №13. Варіант 1");
+        System.out.println("Практична робота №14. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -104,7 +105,7 @@ public class Main {
             } else if (choice == 3) {
                 printAll();
             } else {
-                printSorted();
+                printSorted(input);
             }
         }
     }
@@ -220,17 +221,50 @@ public class Main {
     }
 
     /**
-     * Prints a sorted copy of the positions; the store is not changed.
+     * Asks for the criterion and prints a sorted copy of the positions.
      */
-    private static void printSorted() {
+    private static void printSorted(ConsoleInput input) {
+        System.out.println("Сортування: 1 - за назвою, 2 - за ціною, 3 - за розміром, 0 - назад");
+        int criterion = input.readInt("Ваш вибір: ", 0, 3);
+        if (criterion == 0) {
+            return;
+        }
         ArrayList<StoreItem> items = STORE.getItems();
         if (items.isEmpty()) {
             System.out.println("Список порожній.");
             return;
         }
-        Collections.sort(items);
+        Collections.sort(items, comparator(criterion));
         for (StoreItem item : items) {
             System.out.println(item);
         }
+    }
+
+    /**
+     * Creates the comparator for the chosen criterion.
+     */
+    private static Comparator<StoreItem> comparator(int criterion) {
+        if (criterion == 1) {
+            return new Comparator<StoreItem>() {
+                @Override
+                public int compare(StoreItem first, StoreItem second) {
+                    return first.getClothes().compareTo(second.getClothes());
+                }
+            };
+        }
+        if (criterion == 2) {
+            return new Comparator<StoreItem>() {
+                @Override
+                public int compare(StoreItem first, StoreItem second) {
+                    return Double.compare(first.getClothes().getPrice(), second.getClothes().getPrice());
+                }
+            };
+        }
+        return new Comparator<StoreItem>() {
+            @Override
+            public int compare(StoreItem first, StoreItem second) {
+                return first.getClothes().getSize().compareTo(second.getClothes().getSize());
+            }
+        };
     }
 }
