@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Scanner;
+import java.util.UUID;
 
 /**
  * Driver class with the console menu.
@@ -79,7 +80,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №15. Варіант 1");
+        System.out.println("Практична робота №16. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -114,8 +115,8 @@ public class Main {
      * Shows the search submenu.
      */
     private static void search(ConsoleInput input) {
-        System.out.println("Пошук: 1 - за назвою, 2 - за розміром, 3 - за ціною, 0 - назад");
-        int criterion = input.readInt("Ваш вибір: ", 0, 3);
+        System.out.println("Пошук: 1 - за назвою, 2 - за розміром, 3 - за ціною, 4 - за UUID, 0 - назад");
+        int criterion = input.readInt("Ваш вибір: ", 0, 4);
         switch (criterion) {
             case 1:
                 printFound(STORE.findByName(input.readText("Назва або її частина: ")));
@@ -132,8 +133,23 @@ public class Main {
                     printFound(STORE.findByPrice(min, max));
                 }
                 break;
+            case 4:
+                findByUuid(input.readText("UUID: "));
+                break;
             default:
                 break;
+        }
+    }
+
+    /**
+     * Prints the position with the given identifier.
+     */
+    private static void findByUuid(String text) {
+        try {
+            StoreItem item = STORE.findByUuid(UUID.fromString(text));
+            System.out.println(item == null ? "Не знайдено." : item.toString());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: неправильний формат UUID.");
         }
     }
 
@@ -185,8 +201,8 @@ public class Main {
         }
         int quantity = input.readInt("Кількість (1-10000): ", 1, 10000);
         try {
-            STORE.addNewClothes(item, quantity);
-            System.out.println("Додано: " + item + " | " + quantity + " шт.");
+            StoreItem stored = STORE.addNewClothes(item, quantity);
+            System.out.println("Додано: " + stored);
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка: " + e.getMessage());
         }
