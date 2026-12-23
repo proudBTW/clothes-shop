@@ -1,11 +1,14 @@
 package ua.edu.sumdu.j2se.clothes;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 /**
- * Driver class of the program.
+ * Driver class with the console menu.
  */
 public class Main {
+    private static Clothes[] items = new Clothes[0];
+
     /**
      * Program entry point.
      *
@@ -14,49 +17,64 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in,
                 System.console() == null ? "UTF-8" : System.console().charset().name());
-        int count = (int) readPositive(scanner, "Кількість елементів (1-100): ", 100, true);
-        if (count == 0) {
-            return;
-        }
-        Clothes[] items = new Clothes[count];
-        for (int i = 0; i < items.length; i++) {
-            System.out.println("Елемент " + (i + 1));
-            System.out.print("Назва: ");
-            String name = scanner.nextLine();
-            System.out.print("Розмір: ");
-            String size = scanner.nextLine();
-            double price = readPositive(scanner, "Ціна: ", 1_000_000, false);
-            if (price == 0) {
-                return;
-            }
-            items[i] = new Clothes(name, size, price);
-        }
-        for (Clothes item : items) {
-            System.out.println(item);
+        ConsoleInput input = new ConsoleInput(scanner);
+        try {
+            runMenu(input);
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
         }
     }
 
     /**
-     * Reads a positive number, repeating the question after wrong input.
-     *
-     * @return the number, or 0 if the input is closed
+     * Shows the menu until the user chooses exit.
      */
-    private static double readPositive(Scanner scanner, String prompt, double max, boolean whole) {
+    private static void runMenu(ConsoleInput input) {
         while (true) {
-            System.out.print(prompt);
-            if (!scanner.hasNextLine()) {
-                return 0;
+            System.out.println("\n1. Створити новий об'єкт");
+            System.out.println("2. Вивести інформацію про всі об'єкти");
+            System.out.println("0. Завершити роботу");
+            int choice = input.readInt("Ваш вибір: ", 0, 2);
+            switch (choice) {
+                case 1:
+                    createObject(input);
+                    break;
+                case 2:
+                    printAll();
+                    break;
+                default:
+                    System.out.println("Роботу завершено.");
+                    return;
             }
-            String line = scanner.nextLine().trim().replace(',', '.');
-            try {
-                double value = whole ? Integer.parseInt(line) : Double.parseDouble(line);
-                if (value > 0 && value <= max) {
-                    return value;
-                }
-                System.out.println("Помилка: значення поза допустимими межами.");
-            } catch (NumberFormatException e) {
-                System.out.println("Помилка: потрібно ввести число.");
-            }
+        }
+    }
+
+    /**
+     * Reads the data of a new object and adds it to the array.
+     */
+    private static void createObject(ConsoleInput input) {
+        String name = input.readText("Назва: ");
+        String size = input.readText("Розмір: ");
+        double price = input.readPrice("Ціна: ");
+        String color = input.readText("Колір: ");
+        try {
+            Clothes item = new Clothes(name, size, price, color);
+            items = Arrays.copyOf(items, items.length + 1);
+            items[items.length - 1] = item;
+            System.out.println("Додано: " + item);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Prints all objects.
+     */
+    private static void printAll() {
+        if (items.length == 0) {
+            System.out.println("Список порожній.");
+        }
+        for (Clothes item : items) {
+            System.out.println(item);
         }
     }
 }
