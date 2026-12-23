@@ -37,6 +37,11 @@ public class Shirts extends Clothes {
     }
 
     @Override
+    public Clothes copy() {
+        return new Shirts(getName(), getSize(), getPrice(), getColor(), sleeve);
+    }
+
+    @Override
     public String toString() {
         return "Shirts: " + super.toString() + ", sleeve=" + sleeve;
     }

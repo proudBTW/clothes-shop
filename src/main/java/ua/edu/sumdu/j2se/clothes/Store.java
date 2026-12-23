@@ -114,4 +114,51 @@ public class Store {
         }
         return null;
     }
+
+    /**
+     * Replaces the data of an existing item; quantity and identifier are kept.
+     *
+     * @param existingObject item to change
+     * @param newObject      new data
+     * @return false if the item is not found
+     * @throws IllegalStateException if the new data equal another item
+     */
+    public boolean update(Clothes existingObject, Clothes newObject) {
+        int index = indexOf(existingObject);
+        if (index < 0 || newObject == null) {
+            return false;
+        }
+        int same = indexOf(newObject);
+        if (same >= 0 && same != index) {
+            throw new IllegalStateException("Такий товар уже є в магазині.");
+        }
+        StoreItem old = items.get(index);
+        newObject.restoreUuid(old.getClothes().getUuid());
+        items.set(index, new StoreItem(newObject, old.getQuantity()));
+        return true;
+    }
+
+    /**
+     * Removes the item with its whole quantity.
+     *
+     * @param existingObject item to remove
+     * @return false if the item is not found
+     */
+    public boolean delete(Clothes existingObject) {
+        int index = indexOf(existingObject);
+        if (index < 0) {
+            return false;
+        }
+        items.remove(index);
+        return true;
+    }
+
+    private int indexOf(Clothes clothes) {
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getClothes().equals(clothes)) {
+                return i;
+            }
+        }
+        return -1;
+    }
 }
