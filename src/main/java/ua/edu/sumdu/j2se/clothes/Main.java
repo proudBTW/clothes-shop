@@ -14,8 +14,10 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in,
                 System.console() == null ? "UTF-8" : System.console().charset().name());
-        System.out.print("Кількість елементів: ");
-        int count = Integer.parseInt(scanner.nextLine().trim());
+        int count = (int) readPositive(scanner, "Кількість елементів (1-100): ", 100, true);
+        if (count == 0) {
+            return;
+        }
         Clothes[] items = new Clothes[count];
         for (int i = 0; i < items.length; i++) {
             System.out.println("Елемент " + (i + 1));
@@ -23,12 +25,38 @@ public class Main {
             String name = scanner.nextLine();
             System.out.print("Розмір: ");
             String size = scanner.nextLine();
-            System.out.print("Ціна: ");
-            double price = Double.parseDouble(scanner.nextLine().trim());
+            double price = readPositive(scanner, "Ціна: ", 1_000_000, false);
+            if (price == 0) {
+                return;
+            }
             items[i] = new Clothes(name, size, price);
         }
         for (Clothes item : items) {
             System.out.println(item);
+        }
+    }
+
+    /**
+     * Reads a positive number, repeating the question after wrong input.
+     *
+     * @return the number, or 0 if the input is closed
+     */
+    private static double readPositive(Scanner scanner, String prompt, double max, boolean whole) {
+        while (true) {
+            System.out.print(prompt);
+            if (!scanner.hasNextLine()) {
+                return 0;
+            }
+            String line = scanner.nextLine().trim().replace(',', '.');
+            try {
+                double value = whole ? Integer.parseInt(line) : Double.parseDouble(line);
+                if (value > 0 && value <= max) {
+                    return value;
+                }
+                System.out.println("Помилка: значення поза допустимими межами.");
+            } catch (NumberFormatException e) {
+                System.out.println("Помилка: потрібно ввести число.");
+            }
         }
     }
 }
