@@ -35,4 +35,10 @@ class ClothesTest {
         assertEquals(0, store.findBySize(Size.XL).size());
         assertEquals(1, store.findByPrice(900, 900).size());
     }
+
+    @Test
+    void shouldSortByNameInUkrainianOrder() {
+        assertTrue(pants("іній", 1).compareTo(pants("Яблуко", 1)) < 0);
+        assertEquals(0, pants("Чинос", 1).compareTo(pants("чинос", 2)));
+    }
 }

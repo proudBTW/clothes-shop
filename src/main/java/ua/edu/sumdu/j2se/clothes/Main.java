@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 
 /**
@@ -89,8 +90,9 @@ public class Main {
             System.out.println("\n1. Пошук об'єкта");
             System.out.println("2. Створити новий об'єкт");
             System.out.println("3. Вивести інформацію про всі об'єкти");
+            System.out.println("4. Вивести відсортовану інформацію про всі об'єкти");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 3);
+            int choice = input.readInt("Ваш вибір: ", 0, 4);
             if (choice == 0) {
                 System.out.println("Роботу завершено.");
                 return;
@@ -99,8 +101,10 @@ public class Main {
                 search(input);
             } else if (choice == 2) {
                 createObject(input);
-            } else {
+            } else if (choice == 3) {
                 printAll();
+            } else {
+                printSorted();
             }
         }
     }
@@ -210,6 +214,21 @@ public class Main {
         if (items.isEmpty()) {
             System.out.println("Список порожній.");
         }
+        for (StoreItem item : items) {
+            System.out.println(item);
+        }
+    }
+
+    /**
+     * Prints a sorted copy of the positions; the store is not changed.
+     */
+    private static void printSorted() {
+        ArrayList<StoreItem> items = STORE.getItems();
+        if (items.isEmpty()) {
+            System.out.println("Список порожній.");
+            return;
+        }
+        Collections.sort(items);
         for (StoreItem item : items) {
             System.out.println(item);
         }
