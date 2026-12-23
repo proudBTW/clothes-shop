@@ -12,7 +12,7 @@ import java.util.Scanner;
  */
 public class Main {
     private static final Path FILE = Path.of("input.txt");
-    private static final ArrayList<Clothes> ITEMS = new ArrayList<Clothes>();
+    private static final Store STORE = new Store("Мій одяг");
 
     /**
      * Program entry point.
@@ -48,12 +48,12 @@ public class Main {
             return true;
         }
         try {
-            ITEMS.addAll(storage.load(FILE));
+            storage.load(FILE, STORE);
             if (storage.getErrors() > 0) {
                 Files.copy(FILE, Path.of("input.txt.bak"), StandardCopyOption.REPLACE_EXISTING);
                 System.out.println("Копію початкового файлу збережено в input.txt.bak.");
             }
-            System.out.println("Завантажено об'єктів: " + ITEMS.size());
+            System.out.println("Завантажено позицій: " + STORE.getItems().size());
             return true;
         } catch (IOException e) {
             System.out.println("Не вдалося прочитати input.txt, роботу припинено: " + e);
@@ -66,7 +66,7 @@ public class Main {
      */
     private static void saveData(FileStorage storage) {
         try {
-            storage.save(FILE, ITEMS);
+            storage.save(FILE, STORE);
             System.out.println("Дані збережено в input.txt.");
         } catch (IOException e) {
             System.out.println("Помилка запису input.txt: " + e);
@@ -77,7 +77,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №10. Варіант 1");
+        System.out.println("Практична робота №11. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -113,10 +113,10 @@ public class Main {
         int criterion = input.readInt("Ваш вибір: ", 0, 3);
         switch (criterion) {
             case 1:
-                printFound(findByName(input.readText("Назва або її частина: ")));
+                printFound(STORE.findByName(input.readText("Назва або її частина: ")));
                 break;
             case 2:
-                printFound(findBySize(input.readSize("Розмір (XS-XXL): ")));
+                printFound(STORE.findBySize(input.readSize("Розмір (XS-XXL): ")));
                 break;
             case 3:
                 double min = input.readPrice("Ціна від: ");
@@ -124,7 +124,7 @@ public class Main {
                 if (min > max) {
                     System.out.println("Помилка: нижня межа більша за верхню.");
                 } else {
-                    printFound(findByPrice(min, max));
+                    printFound(STORE.findByPrice(min, max));
                 }
                 break;
             default:
@@ -133,54 +133,15 @@ public class Main {
     }
 
     /**
-     * Finds items whose name contains the text, ignoring case.
-     */
-    private static ArrayList<Clothes> findByName(String text) {
-        ArrayList<Clothes> found = new ArrayList<Clothes>();
-        for (Clothes item : ITEMS) {
-            if (item.getName().toLowerCase().contains(text.toLowerCase())) {
-                found.add(item);
-            }
-        }
-        return found;
-    }
-
-    /**
-     * Finds items of the given size.
-     */
-    private static ArrayList<Clothes> findBySize(Size size) {
-        ArrayList<Clothes> found = new ArrayList<Clothes>();
-        for (Clothes item : ITEMS) {
-            if (item.getSize() == size) {
-                found.add(item);
-            }
-        }
-        return found;
-    }
-
-    /**
-     * Finds items with the price in the range.
-     */
-    private static ArrayList<Clothes> findByPrice(double min, double max) {
-        ArrayList<Clothes> found = new ArrayList<Clothes>();
-        for (Clothes item : ITEMS) {
-            if (item.getPrice() >= min && item.getPrice() <= max) {
-                found.add(item);
-            }
-        }
-        return found;
-    }
-
-    /**
      * Prints the search result.
      */
-    private static void printFound(ArrayList<Clothes> found) {
+    private static void printFound(ArrayList<StoreItem> found) {
         if (found.isEmpty()) {
             System.out.println("Жоден об'єкт не відповідає умовам пошуку.");
             return;
         }
         System.out.println("Знайдено: " + found.size());
-        for (Clothes item : found) {
+        for (StoreItem item : found) {
             System.out.println(item);
         }
     }
@@ -220,8 +181,13 @@ public class Main {
                 item = new Clothes(name, size, price, color);
                 break;
         }
-        ITEMS.add(item);
-        System.out.println("Додано: " + item);
+        int quantity = input.readInt("Кількість (1-10000): ", 1, 10000);
+        try {
+            STORE.addNewClothes(item, quantity);
+            System.out.println("Додано: " + item + " | " + quantity + " шт.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: " + e.getMessage());
+        }
     }
 
     /**
@@ -240,13 +206,14 @@ public class Main {
     }
 
     /**
-     * Prints all objects through references of the base type.
+     * Prints all positions of the store.
      */
     private static void printAll() {
-        if (ITEMS.isEmpty()) {
+        ArrayList<StoreItem> items = STORE.getItems();
+        if (items.isEmpty()) {
             System.out.println("Список порожній.");
         }
-        for (Clothes item : ITEMS) {
+        for (StoreItem item : items) {
             System.out.println(item);
         }
     }
