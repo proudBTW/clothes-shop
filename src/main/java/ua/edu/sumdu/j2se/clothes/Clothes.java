@@ -9,6 +9,7 @@ public class Clothes {
     private String name;
     private String size;
     private double price;
+    private String color;
 
     /**
      * Creates a piece of clothing.
@@ -16,11 +17,13 @@ public class Clothes {
      * @param name  name of the item
      * @param size  size
      * @param price price in hryvnias
+     * @param color color
      */
-    public Clothes(String name, String size, double price) {
+    public Clothes(String name, String size, double price, String color) {
         this.name = name;
         this.size = size;
         this.price = price;
+        this.color = color;
     }
 
     /** @return name of the item */
@@ -53,9 +56,19 @@ public class Clothes {
         this.price = price;
     }
 
+    /** @return color */
+    public String getColor() {
+        return color;
+    }
+
+    /** @param color new color */
+    public void setColor(String color) {
+        this.color = color;
+    }
+
     @Override
     public String toString() {
-        return "Clothes{name='" + name + "', size='" + size + "', price=" + price + "}";
+        return "Clothes{name='" + name + "', size='" + size + "', price=" + price + ", color='" + color + "'}";
     }
 
     @Override
@@ -69,11 +82,12 @@ public class Clothes {
         Clothes clothes = (Clothes) other;
         return Double.compare(price, clothes.price) == 0
                 && Objects.equals(name, clothes.name)
-                && Objects.equals(size, clothes.size);
+                && Objects.equals(size, clothes.size)
+                && Objects.equals(color, clothes.color);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, size, price);
+        return Objects.hash(name, size, price, color);
     }
 }

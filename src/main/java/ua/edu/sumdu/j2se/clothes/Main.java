@@ -29,7 +29,9 @@ public class Main {
             if (price == 0) {
                 return;
             }
-            items[i] = new Clothes(name, size, price);
+            System.out.print("Колір: ");
+            String color = scanner.nextLine();
+            items[i] = new Clothes(name, size, price, color);
         }
         for (Clothes item : items) {
             System.out.println(item);
