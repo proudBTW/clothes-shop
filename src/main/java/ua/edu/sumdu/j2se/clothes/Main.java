@@ -80,7 +80,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №16. Варіант 1");
+        System.out.println("Практична робота №17. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -91,23 +91,138 @@ public class Main {
         while (true) {
             System.out.println("\n1. Пошук об'єкта");
             System.out.println("2. Створити новий об'єкт");
-            System.out.println("3. Вивести інформацію про всі об'єкти");
+            System.out.println("3. Модифікувати об'єкт");
             System.out.println("4. Вивести відсортовану інформацію про всі об'єкти");
+            System.out.println("5. Видалити об'єкт");
+            System.out.println("6. Вивести інформацію про всі об'єкти");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 4);
-            if (choice == 0) {
-                System.out.println("Роботу завершено.");
-                return;
+            int choice = input.readInt("Ваш вибір: ", 0, 6);
+            switch (choice) {
+                case 1:
+                    search(input);
+                    break;
+                case 2:
+                    createObject(input);
+                    break;
+                case 3:
+                    modifyObject(input);
+                    break;
+                case 4:
+                    printSorted(input);
+                    break;
+                case 5:
+                    deleteObject(input);
+                    break;
+                case 6:
+                    printAll();
+                    break;
+                default:
+                    System.out.println("Роботу завершено.");
+                    return;
             }
-            if (choice == 1) {
-                search(input);
-            } else if (choice == 2) {
-                createObject(input);
-            } else if (choice == 3) {
-                printAll();
-            } else {
-                printSorted(input);
-            }
+        }
+    }
+
+    /**
+     * Lets the user pick a position by its number.
+     *
+     * @return the item, or null if the user returns or the list is empty
+     */
+    private static Clothes chooseObject(ConsoleInput input) {
+        ArrayList<StoreItem> items = STORE.getItems();
+        if (items.isEmpty()) {
+            System.out.println("Список порожній.");
+            return null;
+        }
+        for (int i = 0; i < items.size(); i++) {
+            System.out.println((i + 1) + ") " + items.get(i));
+        }
+        int number = input.readInt("Номер об'єкта (0 - назад): ", 0, items.size());
+        return number == 0 ? null : items.get(number - 1).getClothes();
+    }
+
+    /**
+     * Changes one attribute of the chosen object.
+     */
+    private static void modifyObject(ConsoleInput input) {
+        Clothes existing = chooseObject(input);
+        if (existing == null) {
+            return;
+        }
+        Clothes changed = existing.copy();
+        if (!changeAttribute(input, changed)) {
+            return;
+        }
+        try {
+            boolean updated = STORE.update(existing, changed);
+            System.out.println(updated ? "Об'єкт змінено." : "Об'єкт не знайдено.");
+        } catch (IllegalStateException e) {
+            System.out.println("Помилка: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Asks which attribute to change and sets the new value.
+     *
+     * @return false if the user chose to return
+     */
+    private static boolean changeAttribute(ConsoleInput input, Clothes item) {
+        String extra = item instanceof Pants ? "5 - довжина" : "5 - рукав";
+        int last = 5;
+        if (item instanceof Jeans) {
+            extra += ", 6 - крій";
+            last = 6;
+        }
+        if (item instanceof TShirt) {
+            extra += ", 6 - принт";
+            last = 6;
+        }
+        System.out.println("Атрибут: 1 - назва, 2 - розмір, 3 - ціна, 4 - колір, " + extra + ", 0 - назад");
+        int attribute = input.readInt("Ваш вибір: ", 0, last);
+        switch (attribute) {
+            case 1:
+                item.setName(input.readText("Нова назва: "));
+                break;
+            case 2:
+                item.setSize(input.readSize("Новий розмір (XS-XXL): "));
+                break;
+            case 3:
+                item.setPrice(input.readPrice("Нова ціна: "));
+                break;
+            case 4:
+                item.setColor(input.readText("Новий колір: "));
+                break;
+            case 5:
+                if (item instanceof Pants) {
+                    ((Pants) item).setLength(readLength(input));
+                } else {
+                    ((Shirts) item).setSleeve(readSleeve(input));
+                }
+                break;
+            case 6:
+                if (item instanceof Jeans) {
+                    int fit = input.readInt("Крій (1 - SLIM, 2 - REGULAR, 3 - LOOSE): ", 1, 3);
+                    ((Jeans) item).setFit(Fit.values()[fit - 1]);
+                } else {
+                    ((TShirt) item).setPrinted(input.readInt("Принт (1 - є, 0 - немає): ", 0, 1) == 1);
+                }
+                break;
+            default:
+                return false;
+        }
+        return true;
+    }
+
+    /**
+     * Removes the chosen object after confirmation.
+     */
+    private static void deleteObject(ConsoleInput input) {
+        Clothes existing = chooseObject(input);
+        if (existing == null) {
+            return;
+        }
+        if (input.readInt("Видалити? (1 - так, 0 - ні): ", 0, 1) == 1) {
+            System.out.println(STORE.delete(existing) ? "Об'єкт видалено." : "Об'єкт не знайдено.");
         }
     }
 
