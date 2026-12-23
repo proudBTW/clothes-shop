@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -13,17 +14,19 @@ import java.util.Scanner;
 public class Main {
     private static final Path FILE = Path.of("input.txt");
     private static final Store STORE = new Store("Мій одяг");
+    private static DatabaseManager database;
 
     /**
      * Program entry point.
      *
-     * @param args command line arguments (not used)
+     * @param args path to the database configuration file
      */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in,
                 System.console() == null ? "UTF-8" : System.console().charset().name());
         ConsoleInput input = new ConsoleInput(scanner);
         printHeader();
+        connectDatabase(args);
         FileStorage storage = new FileStorage();
         if (!loadData(storage)) {
             return;
@@ -34,6 +37,36 @@ public class Main {
             System.out.println(e.getMessage());
         }
         saveData(storage);
+    }
+
+    /**
+     * Reads the database configuration named in the first argument.
+     */
+    private static void connectDatabase(String[] args) {
+        if (args.length == 0) {
+            System.out.println("Не вказано файл конфігурації БД, записи в базу не виконуються.");
+            return;
+        }
+        try {
+            database = new DatabaseManager(Path.of(args[0]));
+        } catch (IOException | IllegalArgumentException e) {
+            System.out.println("Помилка конфігурації БД: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Inserts a created object into the database.
+     */
+    private static void saveToDatabase(Clothes item) {
+        if (database == null) {
+            return;
+        }
+        try {
+            database.insert(item);
+            System.out.println("Запис додано в базу даних.");
+        } catch (SQLException e) {
+            System.out.println("Помилка бази даних: " + e.getMessage());
+        }
     }
 
     /**
@@ -77,7 +110,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №11. Варіант 1");
+        System.out.println("Практична робота №12. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -185,6 +218,7 @@ public class Main {
         try {
             STORE.addNewClothes(item, quantity);
             System.out.println("Додано: " + item + " | " + quantity + " шт.");
+            saveToDatabase(item);
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка: " + e.getMessage());
         }
