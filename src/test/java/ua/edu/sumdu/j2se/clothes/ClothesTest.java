@@ -21,12 +21,10 @@ class ClothesTest {
     }
 
     @Test
-    void copyConstructorShouldCopyAndIncreaseCounter() {
+    void copyConstructorShouldCopy() {
         Clothes item = new Clothes("Футболка", Size.M, 350, "білий", new Manufacturer("Бренд", "Україна"));
-        int before = Clothes.getCount();
         Clothes copy = new Clothes(item);
         assertEquals(item, copy);
         assertNotSame(item, copy);
-        assertEquals(before + 1, Clothes.getCount());
     }
 }

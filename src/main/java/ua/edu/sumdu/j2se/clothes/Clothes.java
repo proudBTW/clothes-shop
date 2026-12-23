@@ -9,8 +9,6 @@ public class Clothes {
     /** Maximal allowed price. */
     public static final double MAX_PRICE = 1_000_000;
 
-    private static int count;
-
     private String name;
     private Size size;
     private double price;
@@ -33,7 +31,6 @@ public class Clothes {
         setPrice(price);
         setColor(color);
         setManufacturer(manufacturer);
-        count++;
     }
 
     /**
@@ -51,12 +48,6 @@ public class Clothes {
         price = other.price;
         color = other.color;
         manufacturer = other.manufacturer;
-        count++;
-    }
-
-    /** @return number of objects created since the program start */
-    public static int getCount() {
-        return count;
     }
 
     /** @return name of the item */

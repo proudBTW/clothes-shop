@@ -30,7 +30,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №6. Варіант 1");
+        System.out.println("Практична робота №7. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -107,6 +107,5 @@ public class Main {
         for (Clothes item : items) {
             System.out.println(item);
         }
-        System.out.println("Створено об'єктів: " + Clothes.getCount());
     }
 }
