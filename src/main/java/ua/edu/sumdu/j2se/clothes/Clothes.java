@@ -6,6 +6,9 @@ import java.util.Objects;
  * A piece of clothing.
  */
 public class Clothes {
+    /** Maximal allowed price. */
+    public static final double MAX_PRICE = 1_000_000;
+
     private String name;
     private String size;
     private double price;
@@ -18,12 +21,13 @@ public class Clothes {
      * @param size  size
      * @param price price in hryvnias
      * @param color color
+     * @throws IllegalArgumentException if any value is incorrect
      */
     public Clothes(String name, String size, double price, String color) {
-        this.name = name;
-        this.size = size;
-        this.price = price;
-        this.color = color;
+        setName(name);
+        setSize(size);
+        setPrice(price);
+        setColor(color);
     }
 
     /** @return name of the item */
@@ -33,7 +37,7 @@ public class Clothes {
 
     /** @param name new name */
     public void setName(String name) {
-        this.name = name;
+        this.name = checkText(name, "Назва");
     }
 
     /** @return size */
@@ -43,7 +47,7 @@ public class Clothes {
 
     /** @param size new size */
     public void setSize(String size) {
-        this.size = size;
+        this.size = checkText(size, "Розмір");
     }
 
     /** @return price in hryvnias */
@@ -53,6 +57,9 @@ public class Clothes {
 
     /** @param price new price */
     public void setPrice(double price) {
+        if (!(price > 0 && price <= MAX_PRICE)) {
+            throw new IllegalArgumentException("Ціна має бути більшою за 0 і не більшою за 1000000.");
+        }
         this.price = price;
     }
 
@@ -63,7 +70,7 @@ public class Clothes {
 
     /** @param color new color */
     public void setColor(String color) {
-        this.color = color;
+        this.color = checkText(color, "Колір");
     }
 
     @Override
@@ -89,5 +96,23 @@ public class Clothes {
     @Override
     public int hashCode() {
         return Objects.hash(name, size, price, color);
+    }
+
+    /**
+     * Checks a text value and removes outer spaces.
+     *
+     * @param value value to check
+     * @param field name of the field for the message
+     * @return trimmed value
+     * @throws IllegalArgumentException if the value is empty or contains ';'
+     */
+    protected static String checkText(String value, String field) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(field + " не може бути порожнім значенням.");
+        }
+        if (value.indexOf(';') >= 0) {
+            throw new IllegalArgumentException(field + " не може містити символ ';'.");
+        }
+        return value.trim();
     }
 }
