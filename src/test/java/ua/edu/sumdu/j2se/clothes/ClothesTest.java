@@ -66,4 +66,24 @@ class ClothesTest {
         assertThrows(IllegalArgumentException.class, () -> storage.parse("CLOTHES;a;M;abc;b"));
         assertThrows(IllegalArgumentException.class, () -> storage.parse("TSHIRT;a;M;1;b;LONG;yes"));
     }
+
+    @Test
+    void storeShouldIncreaseQuantityOfExistingItem() {
+        Store store = new Store("Тест");
+        store.addNewClothes(new Clothes("Шарф", Size.S, 200, "синій"), 2);
+        store.addNewClothes(new Clothes("Шарф", Size.S, 200, "синій"), 3);
+        assertEquals(1, store.getItems().size());
+        assertEquals(5, store.getItems().get(0).getQuantity());
+        assertThrows(IllegalArgumentException.class,
+                () -> store.addNewClothes(new Clothes("Шарф", Size.S, 200, "синій"), 0));
+    }
+
+    @Test
+    void storeShouldSearchByThreeCriteria() {
+        Store store = new Store("Тест");
+        store.addNewClothes(new Clothes("Шарф", Size.S, 200, "синій"), 1);
+        assertEquals(1, store.findByName("шар").size());
+        assertEquals(0, store.findBySize(Size.XL).size());
+        assertEquals(1, store.findByPrice(200, 200).size());
+    }
 }

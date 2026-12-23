@@ -6,11 +6,10 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 
 /**
  * Saving and loading of the objects in a text file.
- * One line holds one object: TYPE;name;size;price;color and fields of the type.
+ * One line holds one position: quantity;TYPE;name;size;price;color and fields of the type.
  */
 public class FileStorage {
     private int errors;
@@ -21,14 +20,13 @@ public class FileStorage {
     }
 
     /**
-     * Loads objects; wrong lines are reported and skipped.
+     * Loads positions into the store; wrong lines are reported and skipped.
      *
-     * @param path file to read
-     * @return loaded objects
+     * @param path  file to read
+     * @param store store to fill
      * @throws IOException if the file cannot be read
      */
-    public ArrayList<Clothes> load(Path path) throws IOException {
-        ArrayList<Clothes> result = new ArrayList<Clothes>();
+    public void load(Path path, Store store) throws IOException {
         errors = 0;
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             String line = reader.readLine();
@@ -37,7 +35,12 @@ public class FileStorage {
                 String text = line.replace("\uFEFF", "").trim();
                 if (!text.isEmpty()) {
                     try {
-                        result.add(parse(text));
+                        int separator = text.indexOf(';');
+                        if (separator < 0) {
+                            throw new IllegalArgumentException("неправильний формат");
+                        }
+                        int quantity = Integer.parseInt(text.substring(0, separator).trim());
+                        store.addNewClothes(parse(text.substring(separator + 1)), quantity);
                     } catch (IllegalArgumentException e) {
                         errors++;
                         System.out.println("Рядок " + number + " пропущено: " + e.getMessage());
@@ -47,20 +50,19 @@ public class FileStorage {
                 number++;
             }
         }
-        return result;
     }
 
     /**
-     * Writes all objects to the file.
+     * Writes all positions of the store to the file.
      *
      * @param path  file to write
-     * @param items objects
+     * @param store store
      * @throws IOException if the file cannot be written
      */
-    public void save(Path path, ArrayList<Clothes> items) throws IOException {
+    public void save(Path path, Store store) throws IOException {
         try (PrintWriter writer = new PrintWriter(Files.newBufferedWriter(path, StandardCharsets.UTF_8))) {
-            for (Clothes item : items) {
-                writer.println(format(item));
+            for (StoreItem item : store.getItems()) {
+                writer.println(item.getQuantity() + ";" + format(item.getClothes()));
             }
         }
     }
