@@ -69,6 +69,13 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
         uuid = saved;
     }
 
+    /**
+     * Creates a copy of the object with a new identifier.
+     *
+     * @return copy of the same class
+     */
+    public abstract Clothes copy();
+
     /** @return name of the item */
     public String getName() {
         return name;

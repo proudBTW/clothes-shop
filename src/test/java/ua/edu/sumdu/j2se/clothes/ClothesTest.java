@@ -53,4 +53,19 @@ class ClothesTest {
         assertNotNull(store.findByUuid(first.getUuid()));
         assertNull(store.findByUuid(java.util.UUID.randomUUID()));
     }
+
+    @Test
+    void updateAndDeleteShouldWork() {
+        Store store = new Store("Тест");
+        Pants item = pants("Чинос", 900);
+        store.addNewClothes(item, 4);
+        Clothes changed = item.copy();
+        changed.setPrice(950);
+        assertTrue(store.update(item, changed));
+        assertEquals(item.getUuid(), changed.getUuid());
+        assertEquals(4, store.getItems().get(0).getQuantity());
+        assertFalse(store.update(item, pants("Інше", 1)));
+        assertTrue(store.delete(changed));
+        assertFalse(store.delete(changed));
+    }
 }
