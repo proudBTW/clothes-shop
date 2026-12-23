@@ -18,11 +18,20 @@ public class Main {
         Scanner scanner = new Scanner(System.in,
                 System.console() == null ? "UTF-8" : System.console().charset().name());
         ConsoleInput input = new ConsoleInput(scanner);
+        printHeader();
         try {
             runMenu(input);
         } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
         }
+    }
+
+    /**
+     * Prints information about the program.
+     */
+    private static void printHeader() {
+        System.out.println("Практична робота №6. Варіант 1");
+        System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
     /**
@@ -95,5 +104,6 @@ public class Main {
         for (Clothes item : items) {
             System.out.println(item);
         }
+        System.out.println("Створено об'єктів: " + Clothes.getCount());
     }
 }
