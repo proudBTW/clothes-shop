@@ -1,11 +1,15 @@
 package ua.edu.sumdu.j2se.clothes;
 
+import java.text.Collator;
+import java.util.Locale;
 import java.util.Objects;
 
 /**
  * A piece of clothing.
  */
-public class Clothes {
+public abstract class Clothes implements Comparable<Clothes> {
+    private static final Collator COLLATOR = Collator.getInstance(Locale.forLanguageTag("uk-UA"));
+
     /** Maximal allowed price. */
     public static final double MAX_PRICE = 1_000_000;
 
@@ -90,6 +94,14 @@ public class Clothes {
     /** @param color new color */
     public void setColor(String color) {
         this.color = checkText(color, "Колір");
+    }
+
+    /**
+     * Compares clothes by name in Ukrainian alphabetical order, ignoring case.
+     */
+    @Override
+    public int compareTo(Clothes other) {
+        return COLLATOR.compare(name.toLowerCase(), other.name.toLowerCase());
     }
 
     @Override
