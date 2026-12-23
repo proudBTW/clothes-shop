@@ -79,7 +79,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №14. Варіант 1");
+        System.out.println("Практична робота №15. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -245,26 +245,12 @@ public class Main {
      */
     private static Comparator<StoreItem> comparator(int criterion) {
         if (criterion == 1) {
-            return new Comparator<StoreItem>() {
-                @Override
-                public int compare(StoreItem first, StoreItem second) {
-                    return first.getClothes().compareTo(second.getClothes());
-                }
-            };
+            return (first, second) -> first.getClothes().compareTo(second.getClothes());
         }
         if (criterion == 2) {
-            return new Comparator<StoreItem>() {
-                @Override
-                public int compare(StoreItem first, StoreItem second) {
-                    return Double.compare(first.getClothes().getPrice(), second.getClothes().getPrice());
-                }
-            };
+            return (first, second) -> Double.compare(first.getClothes().getPrice(),
+                    second.getClothes().getPrice());
         }
-        return new Comparator<StoreItem>() {
-            @Override
-            public int compare(StoreItem first, StoreItem second) {
-                return first.getClothes().getSize().compareTo(second.getClothes().getSize());
-            }
-        };
+        return (first, second) -> first.getClothes().getSize().compareTo(second.getClothes().getSize());
     }
 }
