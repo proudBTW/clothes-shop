@@ -86,15 +86,18 @@ public class Main {
      */
     private static void runMenu(ConsoleInput input) {
         while (true) {
-            System.out.println("\n1. Створити новий об'єкт");
-            System.out.println("2. Вивести інформацію про всі об'єкти");
+            System.out.println("\n1. Пошук об'єкта");
+            System.out.println("2. Створити новий об'єкт");
+            System.out.println("3. Вивести інформацію про всі об'єкти");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 2);
+            int choice = input.readInt("Ваш вибір: ", 0, 3);
             if (choice == 0) {
                 System.out.println("Роботу завершено.");
                 return;
             }
             if (choice == 1) {
+                search(input);
+            } else if (choice == 2) {
                 createObject(input);
             } else {
                 printAll();
