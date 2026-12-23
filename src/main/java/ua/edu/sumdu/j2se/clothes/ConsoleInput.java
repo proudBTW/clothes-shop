@@ -72,6 +72,23 @@ public class ConsoleInput {
     }
 
     /**
+     * Reads a clothing size.
+     *
+     * @param prompt question to the user
+     * @return the size
+     */
+    public Size readSize(String prompt) {
+        while (true) {
+            String line = readLine(prompt).toUpperCase();
+            try {
+                return Size.valueOf(line);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Помилка: доступні розміри XS, S, M, L, XL, XXL.");
+            }
+        }
+    }
+
+    /**
      * Reads a price.
      *
      * @param prompt question to the user
