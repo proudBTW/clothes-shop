@@ -77,7 +77,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №9. Варіант 1");
+        System.out.println("Практична робота №10. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -86,19 +86,102 @@ public class Main {
      */
     private static void runMenu(ConsoleInput input) {
         while (true) {
-            System.out.println("\n1. Створити новий об'єкт");
-            System.out.println("2. Вивести інформацію про всі об'єкти");
+            System.out.println("\n1. Пошук об'єкта");
+            System.out.println("2. Створити новий об'єкт");
+            System.out.println("3. Вивести інформацію про всі об'єкти");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 2);
+            int choice = input.readInt("Ваш вибір: ", 0, 3);
             if (choice == 0) {
                 System.out.println("Роботу завершено.");
                 return;
             }
             if (choice == 1) {
+                search(input);
+            } else if (choice == 2) {
                 createObject(input);
             } else {
                 printAll();
             }
+        }
+    }
+
+    /**
+     * Shows the search submenu.
+     */
+    private static void search(ConsoleInput input) {
+        System.out.println("Пошук: 1 - за назвою, 2 - за розміром, 3 - за ціною, 0 - назад");
+        int criterion = input.readInt("Ваш вибір: ", 0, 3);
+        switch (criterion) {
+            case 1:
+                printFound(findByName(input.readText("Назва або її частина: ")));
+                break;
+            case 2:
+                printFound(findBySize(input.readSize("Розмір (XS-XXL): ")));
+                break;
+            case 3:
+                double min = input.readPrice("Ціна від: ");
+                double max = input.readPrice("Ціна до: ");
+                if (min > max) {
+                    System.out.println("Помилка: нижня межа більша за верхню.");
+                } else {
+                    printFound(findByPrice(min, max));
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    /**
+     * Finds items whose name contains the text, ignoring case.
+     */
+    private static ArrayList<Clothes> findByName(String text) {
+        ArrayList<Clothes> found = new ArrayList<Clothes>();
+        for (Clothes item : ITEMS) {
+            if (item.getName().toLowerCase().contains(text.toLowerCase())) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Finds items of the given size.
+     */
+    private static ArrayList<Clothes> findBySize(Size size) {
+        ArrayList<Clothes> found = new ArrayList<Clothes>();
+        for (Clothes item : ITEMS) {
+            if (item.getSize() == size) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Finds items with the price in the range.
+     */
+    private static ArrayList<Clothes> findByPrice(double min, double max) {
+        ArrayList<Clothes> found = new ArrayList<Clothes>();
+        for (Clothes item : ITEMS) {
+            if (item.getPrice() >= min && item.getPrice() <= max) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Prints the search result.
+     */
+    private static void printFound(ArrayList<Clothes> found) {
+        if (found.isEmpty()) {
+            System.out.println("Жоден об'єкт не відповідає умовам пошуку.");
+            return;
+        }
+        System.out.println("Знайдено: " + found.size());
+        for (Clothes item : found) {
+            System.out.println(item);
         }
     }
 
