@@ -69,8 +69,11 @@ public class Main {
         Size size = input.readSize("Розмір (XS-XXL): ");
         double price = input.readPrice("Ціна: ");
         String color = input.readText("Колір: ");
+        String brand = input.readText("Виробник: ");
+        String country = input.readText("Країна виробника: ");
         try {
-            Clothes item = new Clothes(name, size, price, color);
+            Clothes item = new Clothes(name, size, price, color,
+                    new Manufacturer(brand, country));
             items = Arrays.copyOf(items, items.length + 1);
             items[items.length - 1] = item;
             System.out.println("Додано: " + item);
