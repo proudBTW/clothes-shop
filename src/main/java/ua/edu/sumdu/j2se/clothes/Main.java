@@ -30,53 +30,83 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №7. Варіант 1");
+        System.out.println("Практична робота №8. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
     /**
-     * Shows the menu until the user chooses exit.
+     * Shows the main menu until the user chooses exit.
      */
     private static void runMenu(ConsoleInput input) {
         while (true) {
-            System.out.println("\n1. Створити одяг (Clothes)");
-            System.out.println("2. Створити штани (Pants)");
-            System.out.println("3. Створити сорочку (Shirts)");
-            System.out.println("4. Вивести інформацію про всі об'єкти");
+            System.out.println("\n1. Створити новий об'єкт");
+            System.out.println("2. Вивести інформацію про всі об'єкти");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 4);
+            int choice = input.readInt("Ваш вибір: ", 0, 2);
             if (choice == 0) {
                 System.out.println("Роботу завершено.");
                 return;
             }
-            if (choice == 4) {
-                printAll();
+            if (choice == 1) {
+                createObject(input);
             } else {
-                createObject(input, choice);
+                printAll();
             }
         }
     }
 
     /**
-     * Reads the data of a new object of the chosen type and adds it to the list.
+     * Asks for the type and data of a new object and adds it to the list.
      */
-    private static void createObject(ConsoleInput input, int type) {
+    private static void createObject(ConsoleInput input) {
+        System.out.println("Тип: 1 - Clothes, 2 - Pants, 3 - Shirts, 4 - Jeans, 5 - TShirt, 0 - назад");
+        int type = input.readInt("Ваш вибір: ", 0, 5);
+        if (type == 0) {
+            return;
+        }
         String name = input.readText("Назва: ");
         Size size = input.readSize("Розмір (XS-XXL): ");
         double price = input.readPrice("Ціна: ");
         String color = input.readText("Колір: ");
         Clothes item;
-        if (type == 2) {
-            int length = input.readInt("Довжина, см (20-150): ", 20, 150);
-            item = new Pants(name, size, price, color, length);
-        } else if (type == 3) {
-            int sleeve = input.readInt("Рукав (1 - короткий, 2 - довгий): ", 1, 2);
-            item = new Shirts(name, size, price, color, sleeve == 1 ? Sleeve.SHORT : Sleeve.LONG);
-        } else {
-            item = new Clothes(name, size, price, color);
+        switch (type) {
+            case 2:
+                item = new Pants(name, size, price, color, readLength(input));
+                break;
+            case 3:
+                item = new Shirts(name, size, price, color, readSleeve(input));
+                break;
+            case 4:
+                int length = readLength(input);
+                int fit = input.readInt("Крій (1 - SLIM, 2 - REGULAR, 3 - LOOSE): ", 1, 3);
+                item = new Jeans(name, size, price, color, length, Fit.values()[fit - 1]);
+                break;
+            case 5:
+                Sleeve sleeve = readSleeve(input);
+                boolean printed = input.readInt("Принт (1 - є, 0 - немає): ", 0, 1) == 1;
+                item = new TShirt(name, size, price, color, sleeve, printed);
+                break;
+            default:
+                item = new Clothes(name, size, price, color);
+                break;
         }
         ITEMS.add(item);
         System.out.println("Додано: " + item);
+    }
+
+    /**
+     * Reads the length of pants.
+     */
+    private static int readLength(ConsoleInput input) {
+        return input.readInt("Довжина, см (20-150): ", 20, 150);
+    }
+
+    /**
+     * Reads the sleeve type.
+     */
+    private static Sleeve readSleeve(ConsoleInput input) {
+        int sleeve = input.readInt("Рукав (1 - короткий, 2 - довгий): ", 1, 2);
+        return sleeve == 1 ? Sleeve.SHORT : Sleeve.LONG;
     }
 
     /**

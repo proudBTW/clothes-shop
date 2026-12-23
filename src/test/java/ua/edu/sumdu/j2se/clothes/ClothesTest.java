@@ -37,4 +37,15 @@ class ClothesTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new Pants("Чинос", Size.L, 900, "сірий", 0));
     }
+
+    @Test
+    void newClassesShouldExtendHierarchy() {
+        Clothes jeans = new Jeans("Levi's", Size.M, 1800, "синій", 104, Fit.SLIM);
+        Clothes shirt = new TShirt("Basic", Size.S, 300, "чорний", Sleeve.SHORT, true);
+        assertTrue(jeans instanceof Pants);
+        assertTrue(shirt instanceof Shirts);
+        assertNotEquals(jeans, new Pants("Levi's", Size.M, 1800, "синій", 104));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Jeans("Levi's", Size.M, 1800, "синій", 104, null));
+    }
 }
