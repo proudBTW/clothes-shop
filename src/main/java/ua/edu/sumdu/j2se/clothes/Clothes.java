@@ -9,13 +9,10 @@ public class Clothes {
     /** Maximal allowed price. */
     public static final double MAX_PRICE = 1_000_000;
 
-    private static int count;
-
     private String name;
     private Size size;
     private double price;
     private String color;
-    private Manufacturer manufacturer;
 
     /**
      * Creates a piece of clothing.
@@ -24,16 +21,13 @@ public class Clothes {
      * @param size  size
      * @param price price in hryvnias
      * @param color color
-     * @param manufacturer manufacturer of the item
      * @throws IllegalArgumentException if any value is incorrect
      */
-    public Clothes(String name, Size size, double price, String color, Manufacturer manufacturer) {
+    public Clothes(String name, Size size, double price, String color) {
         setName(name);
         setSize(size);
         setPrice(price);
         setColor(color);
-        setManufacturer(manufacturer);
-        count++;
     }
 
     /**
@@ -50,13 +44,6 @@ public class Clothes {
         size = other.size;
         price = other.price;
         color = other.color;
-        manufacturer = other.manufacturer;
-        count++;
-    }
-
-    /** @return number of objects created since the program start */
-    public static int getCount() {
-        return count;
     }
 
     /** @return name of the item */
@@ -105,22 +92,9 @@ public class Clothes {
         this.color = checkText(color, "Колір");
     }
 
-    /** @return manufacturer */
-    public Manufacturer getManufacturer() {
-        return manufacturer;
-    }
-
-    /** @param manufacturer new manufacturer */
-    public void setManufacturer(Manufacturer manufacturer) {
-        if (manufacturer == null) {
-            throw new IllegalArgumentException("Виробника не задано.");
-        }
-        this.manufacturer = manufacturer;
-    }
-
     @Override
     public String toString() {
-        return "Clothes{name='" + name + "', size=" + size + ", price=" + price + ", color='" + color + "', manufacturer=" + manufacturer + "}";
+        return "Clothes{name='" + name + "', size=" + size + ", price=" + price + ", color='" + color + "'}";
     }
 
     @Override
@@ -135,13 +109,12 @@ public class Clothes {
         return Double.compare(price, clothes.price) == 0
                 && Objects.equals(name, clothes.name)
                 && Objects.equals(size, clothes.size)
-                && Objects.equals(color, clothes.color)
-                && Objects.equals(manufacturer, clothes.manufacturer);
+                && Objects.equals(color, clothes.color);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, size, price, color, manufacturer);
+        return Objects.hash(name, size, price, color);
     }
 
     /**

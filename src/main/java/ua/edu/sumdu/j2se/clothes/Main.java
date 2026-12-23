@@ -1,13 +1,13 @@
 package ua.edu.sumdu.j2se.clothes;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
  * Driver class with the console menu.
  */
 public class Main {
-    private static Clothes[] items = new Clothes[0];
+    private static final ArrayList<Clothes> ITEMS = new ArrayList<Clothes>();
 
     /**
      * Program entry point.
@@ -30,7 +30,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №6. Варіант 1");
+        System.out.println("Практична робота №7. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -39,74 +39,55 @@ public class Main {
      */
     private static void runMenu(ConsoleInput input) {
         while (true) {
-            System.out.println("\n1. Створити новий об'єкт");
-            System.out.println("2. Вивести інформацію про всі об'єкти");
-            System.out.println("3. Скопіювати об'єкт");
+            System.out.println("\n1. Створити одяг (Clothes)");
+            System.out.println("2. Створити штани (Pants)");
+            System.out.println("3. Створити сорочку (Shirts)");
+            System.out.println("4. Вивести інформацію про всі об'єкти");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 3);
-            switch (choice) {
-                case 1:
-                    createObject(input);
-                    break;
-                case 2:
-                    printAll();
-                    break;
-                case 3:
-                    copyObject(input);
-                    break;
-                default:
-                    System.out.println("Роботу завершено.");
-                    return;
+            int choice = input.readInt("Ваш вибір: ", 0, 4);
+            if (choice == 0) {
+                System.out.println("Роботу завершено.");
+                return;
+            }
+            if (choice == 4) {
+                printAll();
+            } else {
+                createObject(input, choice);
             }
         }
     }
 
     /**
-     * Reads the data of a new object and adds it to the array.
+     * Reads the data of a new object of the chosen type and adds it to the list.
      */
-    private static void createObject(ConsoleInput input) {
+    private static void createObject(ConsoleInput input, int type) {
         String name = input.readText("Назва: ");
         Size size = input.readSize("Розмір (XS-XXL): ");
         double price = input.readPrice("Ціна: ");
         String color = input.readText("Колір: ");
-        String brand = input.readText("Виробник: ");
-        String country = input.readText("Країна виробника: ");
-        try {
-            Clothes item = new Clothes(name, size, price, color,
-                    new Manufacturer(brand, country));
-            items = Arrays.copyOf(items, items.length + 1);
-            items[items.length - 1] = item;
-            System.out.println("Додано: " + item);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка: " + e.getMessage());
+        Clothes item;
+        if (type == 2) {
+            int length = input.readInt("Довжина, см (20-150): ", 20, 150);
+            item = new Pants(name, size, price, color, length);
+        } else if (type == 3) {
+            int sleeve = input.readInt("Рукав (1 - короткий, 2 - довгий): ", 1, 2);
+            item = new Shirts(name, size, price, color, sleeve == 1 ? Sleeve.SHORT : Sleeve.LONG);
+        } else {
+            item = new Clothes(name, size, price, color);
         }
+        ITEMS.add(item);
+        System.out.println("Додано: " + item);
     }
 
     /**
-     * Adds a copy of the chosen object.
-     */
-    private static void copyObject(ConsoleInput input) {
-        if (items.length == 0) {
-            System.out.println("Список порожній.");
-            return;
-        }
-        int number = input.readInt("Номер об'єкта: ", 1, items.length);
-        Clothes copy = new Clothes(items[number - 1]);
-        items = Arrays.copyOf(items, items.length + 1);
-        items[items.length - 1] = copy;
-        System.out.println("Додано копію: " + copy);
-    }
-
-    /**
-     * Prints all objects.
+     * Prints all objects through references of the base type.
      */
     private static void printAll() {
-        if (items.length == 0) {
+        if (ITEMS.isEmpty()) {
             System.out.println("Список порожній.");
         }
-        for (Clothes item : items) {
+        for (Clothes item : ITEMS) {
             System.out.println(item);
         }
-        System.out.println("Створено об'єктів: " + Clothes.getCount());
     }
 }
