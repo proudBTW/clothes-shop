@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 
 /**
@@ -77,7 +78,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №11. Варіант 1");
+        System.out.println("Практична робота №13. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -89,8 +90,9 @@ public class Main {
             System.out.println("\n1. Пошук об'єкта");
             System.out.println("2. Створити новий об'єкт");
             System.out.println("3. Вивести інформацію про всі об'єкти");
+            System.out.println("4. Вивести відсортовану інформацію про всі об'єкти");
             System.out.println("0. Завершити роботу");
-            int choice = input.readInt("Ваш вибір: ", 0, 3);
+            int choice = input.readInt("Ваш вибір: ", 0, 4);
             if (choice == 0) {
                 System.out.println("Роботу завершено.");
                 return;
@@ -99,8 +101,10 @@ public class Main {
                 search(input);
             } else if (choice == 2) {
                 createObject(input);
-            } else {
+            } else if (choice == 3) {
                 printAll();
+            } else {
+                printSorted();
             }
         }
     }
@@ -150,8 +154,8 @@ public class Main {
      * Asks for the type and data of a new object and adds it to the list.
      */
     private static void createObject(ConsoleInput input) {
-        System.out.println("Тип: 1 - Clothes, 2 - Pants, 3 - Shirts, 4 - Jeans, 5 - TShirt, 0 - назад");
-        int type = input.readInt("Ваш вибір: ", 0, 5);
+        System.out.println("Тип: 1 - Pants, 2 - Shirts, 3 - Jeans, 4 - TShirt, 0 - назад");
+        int type = input.readInt("Ваш вибір: ", 0, 4);
         if (type == 0) {
             return;
         }
@@ -161,24 +165,21 @@ public class Main {
         String color = input.readText("Колір: ");
         Clothes item;
         switch (type) {
-            case 2:
+            case 1:
                 item = new Pants(name, size, price, color, readLength(input));
                 break;
-            case 3:
+            case 2:
                 item = new Shirts(name, size, price, color, readSleeve(input));
                 break;
-            case 4:
+            case 3:
                 int length = readLength(input);
                 int fit = input.readInt("Крій (1 - SLIM, 2 - REGULAR, 3 - LOOSE): ", 1, 3);
                 item = new Jeans(name, size, price, color, length, Fit.values()[fit - 1]);
                 break;
-            case 5:
+            default:
                 Sleeve sleeve = readSleeve(input);
                 boolean printed = input.readInt("Принт (1 - є, 0 - немає): ", 0, 1) == 1;
                 item = new TShirt(name, size, price, color, sleeve, printed);
-                break;
-            default:
-                item = new Clothes(name, size, price, color);
                 break;
         }
         int quantity = input.readInt("Кількість (1-10000): ", 1, 10000);
@@ -213,6 +214,21 @@ public class Main {
         if (items.isEmpty()) {
             System.out.println("Список порожній.");
         }
+        for (StoreItem item : items) {
+            System.out.println(item);
+        }
+    }
+
+    /**
+     * Prints a sorted copy of the positions; the store is not changed.
+     */
+    private static void printSorted() {
+        ArrayList<StoreItem> items = STORE.getItems();
+        if (items.isEmpty()) {
+            System.out.println("Список порожній.");
+            return;
+        }
+        Collections.sort(items);
         for (StoreItem item : items) {
             System.out.println(item);
         }

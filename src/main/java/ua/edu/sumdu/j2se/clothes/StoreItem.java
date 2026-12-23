@@ -3,7 +3,7 @@ package ua.edu.sumdu.j2se.clothes;
 /**
  * A piece of clothing together with its quantity in the store.
  */
-public class StoreItem {
+public class StoreItem implements Comparable<StoreItem> {
     private final Clothes clothes;
     private int quantity;
 
@@ -43,6 +43,14 @@ public class StoreItem {
     /** @return quantity */
     public int getQuantity() {
         return quantity;
+    }
+
+    /**
+     * Orders positions in the natural order of the clothes.
+     */
+    @Override
+    public int compareTo(StoreItem other) {
+        return clothes.compareTo(other.clothes);
     }
 
     @Override

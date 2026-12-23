@@ -89,7 +89,7 @@ public class FileStorage {
         if (item instanceof Shirts) {
             return "SHIRTS;" + base + ";" + ((Shirts) item).getSleeve();
         }
-        return "CLOTHES;" + base;
+        throw new IllegalArgumentException("Непідтримуваний тип одягу.");
     }
 
     /**
@@ -104,9 +104,6 @@ public class FileStorage {
         String type = parts[0].trim();
         int expected;
         switch (type) {
-            case "CLOTHES":
-                expected = 5;
-                break;
             case "PANTS":
             case "SHIRTS":
                 expected = 6;
@@ -137,7 +134,7 @@ public class FileStorage {
                 return new TShirt(name, size, price, color, Sleeve.valueOf(parts[5].trim()),
                         parseBoolean(parts[6].trim()));
             default:
-                return new Clothes(name, size, price, color);
+                throw new IllegalArgumentException("невідомий тип");
         }
     }
 
