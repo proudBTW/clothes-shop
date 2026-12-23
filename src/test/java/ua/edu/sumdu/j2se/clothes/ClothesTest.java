@@ -48,4 +48,22 @@ class ClothesTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new Jeans("Levi's", Size.M, 1800, "синій", 104, null));
     }
+
+    @Test
+    void storageShouldRestoreTypeAndFields() {
+        FileStorage storage = new FileStorage();
+        Clothes jeans = new Jeans("Levi's", Size.M, 1800, "синій", 104, Fit.SLIM);
+        Clothes shirt = new TShirt("Basic", Size.S, 300, "чорний", Sleeve.SHORT, false);
+        assertEquals(jeans, storage.parse(storage.format(jeans)));
+        assertEquals(shirt, storage.parse(storage.format(shirt)));
+    }
+
+    @Test
+    void storageShouldRejectWrongLines() {
+        FileStorage storage = new FileStorage();
+        assertThrows(IllegalArgumentException.class, () -> storage.parse("HAT;a;M;1;b"));
+        assertThrows(IllegalArgumentException.class, () -> storage.parse("PANTS;a;M;1;b"));
+        assertThrows(IllegalArgumentException.class, () -> storage.parse("CLOTHES;a;M;abc;b"));
+        assertThrows(IllegalArgumentException.class, () -> storage.parse("TSHIRT;a;M;1;b;LONG;yes"));
+    }
 }
