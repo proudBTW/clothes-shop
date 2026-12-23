@@ -80,7 +80,7 @@ public class Main {
      * Prints information about the program.
      */
     private static void printHeader() {
-        System.out.println("Практична робота №17. Варіант 1");
+        System.out.println("Практична робота №18. Варіант 1");
         System.out.println("Виконавець: Полонський А. В., КНдн-41");
     }
 
@@ -154,9 +154,9 @@ public class Main {
             return;
         }
         try {
-            boolean updated = STORE.update(existing, changed);
-            System.out.println(updated ? "Об'єкт змінено." : "Об'єкт не знайдено.");
-        } catch (IllegalStateException e) {
+            STORE.update(existing, changed);
+            System.out.println("Об'єкт змінено.");
+        } catch (ObjectNotFoundException | DuplicateObjectException | InvalidFieldValueException e) {
             System.out.println("Помилка: " + e.getMessage());
         }
     }
@@ -222,7 +222,12 @@ public class Main {
             return;
         }
         if (input.readInt("Видалити? (1 - так, 0 - ні): ", 0, 1) == 1) {
-            System.out.println(STORE.delete(existing) ? "Об'єкт видалено." : "Об'єкт не знайдено.");
+            try {
+                STORE.delete(existing);
+                System.out.println("Об'єкт видалено.");
+            } catch (ObjectNotFoundException e) {
+                System.out.println("Помилка: " + e.getMessage());
+            }
         }
     }
 

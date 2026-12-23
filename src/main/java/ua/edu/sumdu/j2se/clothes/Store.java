@@ -120,17 +120,21 @@ public class Store {
      *
      * @param existingObject item to change
      * @param newObject      new data
-     * @return false if the item is not found
-     * @throws IllegalStateException if the new data equal another item
+     * @return true if the item was changed
+     * @throws ObjectNotFoundException  if the item is not in the store
+     * @throws DuplicateObjectException if the new data equal another item
      */
     public boolean update(Clothes existingObject, Clothes newObject) {
         int index = indexOf(existingObject);
-        if (index < 0 || newObject == null) {
-            return false;
+        if (index < 0) {
+            throw new ObjectNotFoundException("Об'єкт для зміни не знайдено.");
+        }
+        if (newObject == null) {
+            throw new InvalidFieldValueException("Нові дані не задано.");
         }
         int same = indexOf(newObject);
         if (same >= 0 && same != index) {
-            throw new IllegalStateException("Такий товар уже є в магазині.");
+            throw new DuplicateObjectException("Такий товар уже є в магазині.");
         }
         StoreItem old = items.get(index);
         newObject.restoreUuid(old.getClothes().getUuid());
@@ -142,12 +146,13 @@ public class Store {
      * Removes the item with its whole quantity.
      *
      * @param existingObject item to remove
-     * @return false if the item is not found
+     * @return true if the item was removed
+     * @throws ObjectNotFoundException if the item is not in the store
      */
     public boolean delete(Clothes existingObject) {
         int index = indexOf(existingObject);
         if (index < 0) {
-            return false;
+            throw new ObjectNotFoundException("Об'єкт для видалення не знайдено.");
         }
         items.remove(index);
         return true;
