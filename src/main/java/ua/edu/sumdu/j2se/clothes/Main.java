@@ -53,7 +53,7 @@ public class Main {
      */
     private static void createObject(ConsoleInput input) {
         String name = input.readText("Назва: ");
-        String size = input.readText("Розмір: ");
+        Size size = input.readSize("Розмір (XS-XXL): ");
         double price = input.readPrice("Ціна: ");
         String color = input.readText("Колір: ");
         try {

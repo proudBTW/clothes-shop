@@ -10,7 +10,7 @@ public class Clothes {
     public static final double MAX_PRICE = 1_000_000;
 
     private String name;
-    private String size;
+    private Size size;
     private double price;
     private String color;
 
@@ -23,7 +23,7 @@ public class Clothes {
      * @param color color
      * @throws IllegalArgumentException if any value is incorrect
      */
-    public Clothes(String name, String size, double price, String color) {
+    public Clothes(String name, Size size, double price, String color) {
         setName(name);
         setSize(size);
         setPrice(price);
@@ -41,13 +41,16 @@ public class Clothes {
     }
 
     /** @return size */
-    public String getSize() {
+    public Size getSize() {
         return size;
     }
 
     /** @param size new size */
-    public void setSize(String size) {
-        this.size = checkText(size, "Розмір");
+    public void setSize(Size size) {
+        if (size == null) {
+            throw new IllegalArgumentException("Розмір не задано.");
+        }
+        this.size = size;
     }
 
     /** @return price in hryvnias */
@@ -75,7 +78,7 @@ public class Clothes {
 
     @Override
     public String toString() {
-        return "Clothes{name='" + name + "', size='" + size + "', price=" + price + ", color='" + color + "'}";
+        return "Clothes{name='" + name + "', size=" + size + ", price=" + price + ", color='" + color + "'}";
     }
 
     @Override
