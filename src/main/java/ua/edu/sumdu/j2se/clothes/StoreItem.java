@@ -16,7 +16,7 @@ public class StoreItem implements Comparable<StoreItem> {
      */
     public StoreItem(Clothes clothes, int quantity) {
         if (clothes == null) {
-            throw new IllegalArgumentException("Товар не задано.");
+            throw new InvalidFieldValueException("Товар не задано.");
         }
         this.clothes = clothes;
         add(quantity);
@@ -30,7 +30,7 @@ public class StoreItem implements Comparable<StoreItem> {
      */
     public void add(int amount) {
         if (amount <= 0 || amount > Integer.MAX_VALUE - quantity) {
-            throw new IllegalArgumentException("Неправильна кількість товару.");
+            throw new InvalidFieldValueException("Неправильна кількість товару.");
         }
         quantity += amount;
     }

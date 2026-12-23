@@ -64,8 +64,19 @@ class ClothesTest {
         assertTrue(store.update(item, changed));
         assertEquals(item.getUuid(), changed.getUuid());
         assertEquals(4, store.getItems().get(0).getQuantity());
-        assertFalse(store.update(item, pants("Інше", 1)));
+        assertThrows(ObjectNotFoundException.class, () -> store.update(item, pants("Інше", 1)));
         assertTrue(store.delete(changed));
-        assertFalse(store.delete(changed));
+        assertThrows(ObjectNotFoundException.class, () -> store.delete(changed));
+    }
+
+    @Test
+    void shouldThrowCustomExceptions() {
+        Store store = new Store("Тест");
+        store.addNewClothes(pants("Чинос", 900), 1);
+        store.addNewClothes(pants("Бриджі", 900), 1);
+        assertThrows(DuplicateObjectException.class,
+                () -> store.update(pants("Бриджі", 900), pants("Чинос", 900)));
+        assertThrows(ObjectNotFoundException.class, () -> store.delete(pants("Немає", 1)));
+        assertThrows(InvalidFieldValueException.class, () -> pants("Чинос", -5));
     }
 }

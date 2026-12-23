@@ -31,7 +31,7 @@ public class Pants extends Clothes {
     /** @param length new length, from 20 to 150 */
     public void setLength(int length) {
         if (length < 20 || length > 150) {
-            throw new IllegalArgumentException("Довжина має бути від 20 до 150 см.");
+            throw new InvalidFieldValueException("Довжина має бути від 20 до 150 см.");
         }
         this.length = length;
     }

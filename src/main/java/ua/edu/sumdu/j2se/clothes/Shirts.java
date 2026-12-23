@@ -31,7 +31,7 @@ public class Shirts extends Clothes {
     /** @param sleeve new sleeve type */
     public void setSleeve(Sleeve sleeve) {
         if (sleeve == null) {
-            throw new IllegalArgumentException("Тип рукава не задано.");
+            throw new InvalidFieldValueException("Тип рукава не задано.");
         }
         this.sleeve = sleeve;
     }

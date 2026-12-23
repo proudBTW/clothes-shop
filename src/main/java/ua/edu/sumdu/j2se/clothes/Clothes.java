@@ -44,7 +44,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     public Clothes(Clothes other) {
         if (other == null) {
-            throw new IllegalArgumentException("Немає об'єкта для копіювання.");
+            throw new InvalidFieldValueException("Немає об'єкта для копіювання.");
         }
         name = other.name;
         size = other.size;
@@ -64,7 +64,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     void restoreUuid(UUID saved) {
         if (saved == null) {
-            throw new IllegalArgumentException("UUID не задано.");
+            throw new InvalidFieldValueException("UUID не задано.");
         }
         uuid = saved;
     }
@@ -94,7 +94,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
     /** @param size new size */
     public void setSize(Size size) {
         if (size == null) {
-            throw new IllegalArgumentException("Розмір не задано.");
+            throw new InvalidFieldValueException("Розмір не задано.");
         }
         this.size = size;
     }
@@ -107,7 +107,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
     /** @param price new price */
     public void setPrice(double price) {
         if (!(price > 0 && price <= MAX_PRICE)) {
-            throw new IllegalArgumentException("Ціна має бути більшою за 0 і не більшою за 1000000.");
+            throw new InvalidFieldValueException("Ціна має бути більшою за 0 і не більшою за 1000000.");
         }
         this.price = price;
     }
@@ -165,10 +165,10 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     protected static String checkText(String value, String field) {
         if (value == null || value.trim().isEmpty()) {
-            throw new IllegalArgumentException(field + " не може бути порожнім значенням.");
+            throw new InvalidFieldValueException(field + " не може бути порожнім значенням.");
         }
         if (value.indexOf(';') >= 0) {
-            throw new IllegalArgumentException(field + " не може містити символ ';'.");
+            throw new InvalidFieldValueException(field + " не може містити символ ';'.");
         }
         return value.trim();
     }
