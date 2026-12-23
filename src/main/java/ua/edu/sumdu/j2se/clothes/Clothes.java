@@ -1,5 +1,7 @@
 package ua.edu.sumdu.j2se.clothes;
 
+import java.util.Objects;
+
 /**
  * A piece of clothing.
  */
@@ -49,5 +51,29 @@ public class Clothes {
     /** @param price new price */
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return "Clothes{name='" + name + "', size='" + size + "', price=" + price + "}";
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
+        Clothes clothes = (Clothes) other;
+        return Double.compare(price, clothes.price) == 0
+                && Objects.equals(name, clothes.name)
+                && Objects.equals(size, clothes.size);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, size, price);
     }
 }
