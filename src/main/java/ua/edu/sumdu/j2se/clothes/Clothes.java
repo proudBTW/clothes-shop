@@ -3,16 +3,18 @@ package ua.edu.sumdu.j2se.clothes;
 import java.text.Collator;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * A piece of clothing.
  */
-public abstract class Clothes implements Comparable<Clothes> {
+public abstract class Clothes implements Comparable<Clothes>, Identifiable {
     private static final Collator COLLATOR = Collator.getInstance(Locale.forLanguageTag("uk-UA"));
 
     /** Maximal allowed price. */
     public static final double MAX_PRICE = 1_000_000;
 
+    private UUID uuid = UUID.randomUUID();
     private String name;
     private Size size;
     private double price;
@@ -48,6 +50,23 @@ public abstract class Clothes implements Comparable<Clothes> {
         size = other.size;
         price = other.price;
         color = other.color;
+    }
+
+    @Override
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    /**
+     * Sets the identifier that was saved earlier.
+     *
+     * @param saved identifier
+     */
+    void restoreUuid(UUID saved) {
+        if (saved == null) {
+            throw new IllegalArgumentException("UUID не задано.");
+        }
+        uuid = saved;
     }
 
     /** @return name of the item */
@@ -106,7 +125,7 @@ public abstract class Clothes implements Comparable<Clothes> {
 
     @Override
     public String toString() {
-        return "Clothes{name='" + name + "', size=" + size + ", price=" + price + ", color='" + color + "'}";
+        return "Clothes{name='" + name + "', size=" + size + ", price=" + price + ", color='" + color + "', uuid=" + uuid + "}";
     }
 
     @Override

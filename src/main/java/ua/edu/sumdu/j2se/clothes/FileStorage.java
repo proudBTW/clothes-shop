@@ -6,6 +6,7 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.UUID;
 
 /**
  * Saving and loading of the objects in a text file.
@@ -74,6 +75,13 @@ public class FileStorage {
      * @return line
      */
     public String format(Clothes item) {
+        return formatFields(item) + ";" + item.getUuid();
+    }
+
+    /**
+     * Writes the type and the fields without the identifier.
+     */
+    private String formatFields(Clothes item) {
         String base = item.getName() + ";" + item.getSize() + ";" + item.getPrice() + ";" + item.getColor();
         if (item instanceof Jeans) {
             Jeans jeans = (Jeans) item;
@@ -115,9 +123,20 @@ public class FileStorage {
             default:
                 throw new IllegalArgumentException("невідомий тип \"" + type + "\"");
         }
-        if (parts.length != expected) {
+        if (parts.length != expected && parts.length != expected + 1) {
             throw new IllegalArgumentException("неправильна кількість полів");
         }
+        Clothes item = create(type, parts);
+        if (parts.length == expected + 1) {
+            item.restoreUuid(UUID.fromString(parts[expected].trim()));
+        }
+        return item;
+    }
+
+    /**
+     * Creates an object of the given type from the fields of a line.
+     */
+    private Clothes create(String type, String[] parts) {
         String name = parts[1];
         Size size = Size.valueOf(parts[2].trim());
         double price = Double.parseDouble(parts[3].trim());

@@ -41,4 +41,16 @@ class ClothesTest {
         assertTrue(pants("іній", 1).compareTo(pants("Яблуко", 1)) < 0);
         assertEquals(0, pants("Чинос", 1).compareTo(pants("чинос", 2)));
     }
+
+    @Test
+    void uuidShouldBeUniqueAndSavedInFile() {
+        FileStorage storage = new FileStorage();
+        Pants first = pants("Чинос", 900);
+        assertNotEquals(first.getUuid(), pants("Чинос", 900).getUuid());
+        assertEquals(first.getUuid(), storage.parse(storage.format(first)).getUuid());
+        Store store = new Store("Тест");
+        store.addNewClothes(first, 1);
+        assertNotNull(store.findByUuid(first.getUuid()));
+        assertNull(store.findByUuid(java.util.UUID.randomUUID()));
+    }
 }

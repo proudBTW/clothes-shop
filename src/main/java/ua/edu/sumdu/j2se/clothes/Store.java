@@ -1,6 +1,7 @@
 package ua.edu.sumdu.j2se.clothes;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 /**
  * Clothing store.
@@ -34,16 +35,19 @@ public class Store {
      *
      * @param cl       item
      * @param quantity quantity, positive
+     * @return position that holds the item
      * @throws IllegalArgumentException if a value is wrong
      */
-    public void addNewClothes(Clothes cl, int quantity) {
+    public StoreItem addNewClothes(Clothes cl, int quantity) {
         for (StoreItem item : items) {
             if (item.getClothes().equals(cl)) {
                 item.add(quantity);
-                return;
+                return item;
             }
         }
-        items.add(new StoreItem(cl, quantity));
+        StoreItem added = new StoreItem(cl, quantity);
+        items.add(added);
+        return added;
     }
 
     /**
@@ -94,5 +98,20 @@ public class Store {
             }
         }
         return found;
+    }
+
+    /**
+     * Finds a position by the identifier.
+     *
+     * @param uuid identifier
+     * @return found position or null
+     */
+    public StoreItem findByUuid(UUID uuid) {
+        for (StoreItem item : items) {
+            if (item.getClothes().getUuid().equals(uuid)) {
+                return item;
+            }
+        }
+        return null;
     }
 }
