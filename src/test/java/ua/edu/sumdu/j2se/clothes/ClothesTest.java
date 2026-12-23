@@ -27,4 +27,14 @@ class ClothesTest {
         assertEquals(item, copy);
         assertNotSame(item, copy);
     }
+
+    @Test
+    void derivedObjectsShouldWorkAsClothes() {
+        Clothes pants = new Pants("Чинос", Size.L, 900, "сірий", 100);
+        Clothes shirt = new Shirts("Оксфорд", Size.M, 700, "білий", Sleeve.LONG);
+        assertTrue(pants.toString().startsWith("Pants: "));
+        assertTrue(shirt.toString().startsWith("Shirts: "));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Pants("Чинос", Size.L, 900, "сірий", 0));
+    }
 }
